@@ -6,6 +6,7 @@ export default {
     orders: '注文',
     finance: '財務',
     demandForecast: '需要予測',
+    restocking: '補充発注',
     companyName: '触媒コンポーネンツ',
     subtitle: '在庫管理システム'
   },
@@ -106,6 +107,10 @@ export default {
     title: '注文',
     description: '顧客注文の表示と管理',
     allOrders: 'すべての注文',
+    submittedOrders: '発注済みの注文',
+    noSubmittedOrders: '補充発注はまだ送信されていません。',
+    createRestockOrder: '補充発注で作成する',
+    submittedError: '発注済みの注文を読み込めませんでした',
     totalOrders: '総注文数',
     totalRevenue: '総収益',
     avgOrderValue: '平均注文額',
@@ -125,6 +130,10 @@ export default {
       totalValue: '合計金額',
       status: 'ステータス',
       expectedDelivery: '予定配達日',
+      submitted: '送信日',
+      leadTime: 'リードタイム',
+      leadTimeDays: '{days}日',
+      total: '合計',
       actualDelivery: '実際の配達日'
     }
   },
@@ -188,6 +197,45 @@ export default {
     }
   },
 
+  restocking: {
+    title: '補充発注',
+    description: '需要予測に基づく予算別の補充推奨を確認し、発注します',
+    budgetLabel: '補充予算',
+    filtersNote: '予測は倉庫やカテゴリ別に分かれていないため、グローバルフィルターはここには適用されません。',
+    summary: {
+      budget: '予算',
+      recommendedTotal: '推奨合計',
+      remaining: '残額'
+    },
+    recommendations: '推奨品目',
+    table: {
+      sku: 'SKU',
+      item: '品目',
+      trend: 'トレンド',
+      forecastGap: '予測差分',
+      quantity: '数量',
+      unitCost: '単価',
+      lineTotal: '小計',
+      leadTime: 'リードタイム'
+    },
+    leadTimeDays: '{days}日',
+    trend: {
+      increasing: '増加',
+      stable: '安定'
+    },
+    empty: 'この予算で推奨できる品目はありません。予算を増やしてください。',
+    placeOrder: '発注する',
+    placing: '発注中...',
+    success: '注文 {orderNumber} を送信しました。合計 {total}、配達予定日 {date}。',
+    reasonForecastGap: '予測需要が{gap}単位増加',
+    reasonMinBatch: '最小ロット {qty}',
+    reasonPartial: '一部のみ: 予算内で{wanted}中{quantity}',
+    rejected: 'サーバーにより注文が拒否されました',
+    error: '発注に失敗しました',
+    loadError: '推奨品目を読み込めませんでした',
+    viewInOrders: '注文で確認'
+  },
+
   // Filters
   filters: {
     timePeriod: '期間',
@@ -200,6 +248,7 @@ export default {
 
   // Statuses
   status: {
+    submitted: '発注済み',
     delivered: '配達済み',
     shipped: '出荷済み',
     processing: '処理中',
@@ -311,7 +360,39 @@ export default {
     selectLanguage: '言語を選択'
   },
 
-  // Common
+  // 発注書
+  purchaseOrder: {
+    createButton: '発注書を作成',
+    viewButton: '発注書を表示',
+    createTitle: '発注書の作成',
+    viewTitle: '発注書の詳細',
+    sku: 'SKU',
+    shortage: '不足数',
+    units: '{count} 個',
+    supplier: '仕入先名',
+    quantity: '数量',
+    unitCost: '単価 (USD)',
+    expectedDelivery: '納品予定日',
+    notes: '備考',
+    notesPlaceholder: '仕入先への備考(任意)',
+    total: '合計',
+    totalUsdNote: '単価は USD で入力します',
+    status: 'ステータス',
+    created: '作成日',
+    submit: '発注書を作成',
+    submitting: '作成中...',
+    loadingPO: '発注書を読み込み中...',
+    loadError: '発注書の読み込みに失敗しました。',
+    createError: '発注書の作成に失敗しました。',
+    alreadyExists: 'この品目の発注書は既に存在します。',
+    notFound: 'バックログ項目が見つかりません。',
+    errorDetail: '詳細: {detail}',
+    statusValues: {
+      Pending: '保留中'
+    }
+  },
+
+  // 共通
   common: {
     loading: '読み込み中...',
     error: 'エラー',

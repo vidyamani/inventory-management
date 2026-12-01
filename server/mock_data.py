@@ -37,3 +37,13 @@ purchase_orders = load_json_file('purchase_orders.json')
 
 # All data is now loaded from JSON files in the data/ directory
 # This allows for easier maintenance and updates of the sample data
+
+# Restocking orders submitted from the Restocking tab.
+# In-memory only (no database): this list is mutated by POST /api/restocking/orders
+# and resets to empty whenever the server restarts.
+restocking_orders = []
+
+# Tasks created from the header Tasks modal (GET/POST/DELETE/PATCH /api/tasks).
+# In-memory only: starts empty and resets on server restart. The client also shows
+# its own hardcoded demo tasks (useAuth.js), which never hit the API.
+tasks = []
