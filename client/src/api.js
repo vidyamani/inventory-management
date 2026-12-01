@@ -94,6 +94,24 @@ export const api = {
     return response.data
   },
 
+  // Budget is always sent in USD; currency conversion is display-only on the client
+  async getRestockRecommendations(budget) {
+    const params = new URLSearchParams({ budget: String(budget) })
+    const response = await axios.get(`${API_BASE_URL}/restocking/recommendations?${params.toString()}`)
+    return response.data
+  },
+
+  // Only sku + quantity are sent; the server looks up prices and lead times itself
+  async createRestockOrder({ budget, items }) {
+    const response = await axios.post(`${API_BASE_URL}/restocking/orders`, { budget, items })
+    return response.data
+  },
+
+  async getRestockOrders() {
+    const response = await axios.get(`${API_BASE_URL}/restocking/orders`)
+    return response.data
+  },
+
   async createPurchaseOrder(purchaseOrderData) {
     const response = await axios.post(`${API_BASE_URL}/purchase-orders`, purchaseOrderData)
     return response.data

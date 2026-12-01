@@ -6,6 +6,7 @@ export default {
     orders: 'Orders',
     finance: 'Finance',
     demandForecast: 'Demand Forecast',
+    restocking: 'Restocking',
     companyName: 'Catalyst Components',
     subtitle: 'Inventory Management System'
   },
@@ -106,6 +107,10 @@ export default {
     title: 'Orders',
     description: 'View and manage customer orders',
     allOrders: 'All Orders',
+    submittedOrders: 'Submitted Orders',
+    noSubmittedOrders: 'No restock orders have been submitted yet.',
+    createRestockOrder: 'Create one in Restocking',
+    submittedError: 'Failed to load submitted orders',
     totalOrders: 'Total Orders',
     totalRevenue: 'Total Revenue',
     avgOrderValue: 'Avg Order Value',
@@ -125,6 +130,10 @@ export default {
       totalValue: 'Total Value',
       status: 'Status',
       expectedDelivery: 'Expected Delivery',
+      submitted: 'Submitted',
+      leadTime: 'Lead Time',
+      leadTimeDays: '{days} days',
+      total: 'Total',
       actualDelivery: 'Actual Delivery'
     }
   },
@@ -188,6 +197,45 @@ export default {
     }
   },
 
+  restocking: {
+    title: 'Restocking',
+    description: 'Get budget-based restock recommendations driven by demand forecasts and place an order',
+    budgetLabel: 'Restocking Budget',
+    filtersNote: 'Global filters do not apply here; forecasts are not broken down by warehouse or category.',
+    summary: {
+      budget: 'Budget',
+      recommendedTotal: 'Recommended Total',
+      remaining: 'Remaining'
+    },
+    recommendations: 'Recommendations',
+    table: {
+      sku: 'SKU',
+      item: 'Item',
+      trend: 'Trend',
+      forecastGap: 'Forecast Gap',
+      quantity: 'Quantity',
+      unitCost: 'Unit Cost',
+      lineTotal: 'Line Total',
+      leadTime: 'Lead Time'
+    },
+    leadTimeDays: '{days} days',
+    trend: {
+      increasing: 'Increasing',
+      stable: 'Stable'
+    },
+    empty: 'No recommendations fit this budget. Increase the budget to see suggestions.',
+    placeOrder: 'Place Order',
+    placing: 'Placing order...',
+    success: 'Order {orderNumber} submitted. Total {total}, expected delivery {date}.',
+    reasonForecastGap: 'Forecast up {gap} units',
+    reasonMinBatch: 'Minimum batch of {qty}',
+    reasonPartial: 'partial: {quantity} of {wanted} within budget',
+    rejected: 'The order was rejected by the server',
+    error: 'Failed to place order',
+    loadError: 'Failed to load recommendations',
+    viewInOrders: 'View in Orders'
+  },
+
   // Filters
   filters: {
     timePeriod: 'Time Period',
@@ -200,6 +248,7 @@ export default {
 
   // Statuses
   status: {
+    submitted: 'Submitted',
     delivered: 'Delivered',
     shipped: 'Shipped',
     processing: 'Processing',
@@ -309,6 +358,38 @@ export default {
     english: 'English',
     japanese: 'Japanese',
     selectLanguage: 'Select Language'
+  },
+
+  // Purchase orders
+  purchaseOrder: {
+    createButton: 'Create PO',
+    viewButton: 'View PO',
+    createTitle: 'Create Purchase Order',
+    viewTitle: 'Purchase Order Details',
+    sku: 'SKU',
+    shortage: 'Shortage',
+    units: '{count} units',
+    supplier: 'Supplier Name',
+    quantity: 'Quantity',
+    unitCost: 'Unit Cost (USD)',
+    expectedDelivery: 'Expected Delivery',
+    notes: 'Notes',
+    notesPlaceholder: 'Optional notes for the supplier',
+    total: 'Total',
+    totalUsdNote: 'Unit cost is entered in USD',
+    status: 'Status',
+    created: 'Created',
+    submit: 'Create Purchase Order',
+    submitting: 'Creating...',
+    loadingPO: 'Loading purchase order...',
+    loadError: 'Failed to load the purchase order.',
+    createError: 'Failed to create the purchase order.',
+    alreadyExists: 'A purchase order already exists for this item.',
+    notFound: 'The backlog item could not be found.',
+    errorDetail: 'Details: {detail}',
+    statusValues: {
+      Pending: 'Pending'
+    }
   },
 
   // Common
